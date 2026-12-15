@@ -231,3 +231,73 @@ def report_gif(path):
         durations.append(1300)
     durations[-1] = 2500
     return save(frames, path, durations)
+
+
+# ---------------------------------------------------------------- signals
+def signal_gif(path):
+    """SIGTERM lets a process clean up. SIGKILL does not."""
+    rows = [
+        (170, "kill 1234", "SIGTERM (15): please stop",
+         ["signal received", "saving data...", "closing connections...", "stopped cleanly (exit 0)"],
+         [BLUE, ORANGE, ORANGE, GREEN]),
+        (430, "kill -9 1234", "SIGKILL (9): stop now",
+         ["signal received", "killed immediately", "killed immediately", "killed immediately"],
+         [BLUE, RED, RED, RED]),
+    ]
+    frames, durations = [], []
+    for step in range(6):
+        img, d = new_frame()
+        for cy, cmd, title, stages, colors in rows:
+            d.text((60, cy - 105), title, font=font("bold", 32), fill=NAVY)
+            node(d, 230, cy, 300, 80, cmd, NAVY, size=30)
+            d.line((380, cy, 560, cy), fill=MUTED, width=5)
+            d.polygon([(560, cy - 14), (590, cy), (560, cy + 14)], fill=MUTED)
+            s = min(step, 3)
+            node(d, 800, cy, 380, 90, "process 1234", colors[s] if s else GRAY,
+                 WHITE if s else DARK, 30)
+            d.text((1050, cy), stages[s], font=font("bold", 28), fill=colors[s], anchor="lm")
+        d.text((700, 560), "SIGTERM lets the program clean up. SIGKILL cannot be caught, so use it last.",
+               font=font("regular", 28), fill=DARK, anchor="mm")
+        frames.append(img)
+        durations.append(1100)
+    durations[-1] = 2500
+    return save(frames, path, durations)
+
+
+# ------------------------------------------------------------------- loop
+def loop_gif(path):
+    """for s in web-1 web-2 db-1 cache-1; do check ...; done"""
+    servers = ["web-1", "web-2", "db-1", "cache-1"]
+    results = ["OK", "OK", "OK", "DOWN"]
+    frames, durations = [], []
+    for step in range(len(servers) + 2):
+        img, d = new_frame()
+        d.rounded_rectangle((60, 30, 1340, 130), radius=14, fill=NAVY)
+        d.text((90, 80), "for s in web-1 web-2 db-1 cache-1; do check \"$s\"; done",
+               font=font("mono", 34), fill=(226, 232, 240), anchor="lm")
+        for i, name in enumerate(servers):
+            cx = 230 + i * 313
+            done = step > i
+            active = step == i + 0 and step < len(servers)
+            if done:
+                fill = RED if results[i] == "DOWN" else GREEN
+            elif active:
+                fill = BLUE
+            else:
+                fill = GRAY
+            node(d, cx, 270, 250, 110, name, fill, WHITE if (done or active) else DARK, 34)
+            if active:
+                d.text((cx, 190), "s = " + name, font=font("mono", 28), fill=BLUE, anchor="mm")
+        d.rounded_rectangle((60, 380, 1340, 590), radius=14, fill=WHITE, outline=MUTED, width=3)
+        d.text((90, 405), "output", font=font("bold", 24), fill=MUTED, anchor="lm")
+        for i in range(min(step, len(servers))):
+            color = RED if results[i] == "DOWN" else GREEN
+            d.text((90, 450 + i * 34), f"{results[i]:<5}{servers[i]}", font=font("mono", 28),
+                   fill=color, anchor="lm")
+        if step > len(servers):
+            d.text((1300, 560), "exit code 1 (one service DOWN)", font=font("bold", 28),
+                   fill=RED, anchor="rm")
+        frames.append(img)
+        durations.append(1000)
+    durations[-1] = 2500
+    return save(frames, path, durations)

@@ -20,11 +20,13 @@ Weekly interview review: [Week 1](weekly-reviews/week-01-interview-review.md)
 
 | Day | Class | Topic |
 |-----|-------|-------|
-| Mon | 06 | Processes and systemd |
-| Tue | 07 | Logs and troubleshooting |
-| Wed | 08 | Bash basics 1 |
-| Thu | 09 | Bash basics 2 (including cron) |
-| Fri | 10 | Mini project: server health script |
+| Mon | 06 | [Processes and systemd](02-linux/class-06-processes-and-systemd/README.md) |
+| Tue | 07 | [Logs and troubleshooting](02-linux/class-07-logs-and-troubleshooting/README.md) |
+| Wed | 08 | [Bash basics 1](03-scripting/class-08-bash-basics-1/README.md) |
+| Thu | 09 | [Bash basics 2 (loops, functions, cron)](03-scripting/class-09-bash-basics-2/README.md) |
+| Fri | 10 | [Mini project: server health script](03-scripting/class-10-week2-mini-project/README.md) |
+
+Weekly interview review: [Week 2](weekly-reviews/week-02-interview-review.md)
 
 ## Week 3: Networking + Git
 

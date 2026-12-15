@@ -1,0 +1,5 @@
+# Keep Linux files on LF so they run in WSL and on servers
+*.sh text eol=lf
+*.service text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf

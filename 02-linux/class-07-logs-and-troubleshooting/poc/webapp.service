@@ -1,0 +1,11 @@
+[Unit]
+Description=Demo web app (troubleshooting POC)
+After=network.target
+
+[Service]
+ExecStart=/opt/webapp/webapp.sh
+User=nobody
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
