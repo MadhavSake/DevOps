@@ -1,0 +1,137 @@
+# 13-Week Schedule
+
+One class per day, 1 hour, Monday to Friday. Friday is revision, a mini project, and interview practice.
+
+Classes with links are published. The rest are planned.
+
+## Week 1: Start + Linux
+
+| Day | Class | Topic |
+|-----|-------|-------|
+| Mon | 01 | [DevOps in 2027: roles, lifecycle](01-foundations/class-01-devops-2027/README.md) |
+| Tue | 02 | [Lab setup: WSL2, Docker, AWS CLI](01-foundations/class-02-lab-setup/README.md) |
+| Wed | 03 | [Linux: files and commands](02-linux/class-03-files-and-commands/README.md) |
+| Thu | 04 | [Linux: permissions and users](02-linux/class-04-permissions-and-users/README.md) |
+| Fri | 05 | [Week 1 mini project: server audit](02-linux/class-05-week1-mini-project/README.md) |
+
+Weekly interview review: [Week 1](weekly-reviews/week-01-interview-review.md)
+
+## Week 2: Linux + Bash basics
+
+| Day | Class | Topic |
+|-----|-------|-------|
+| Mon | 06 | Processes and systemd |
+| Tue | 07 | Logs and troubleshooting |
+| Wed | 08 | Bash basics 1 |
+| Thu | 09 | Bash basics 2 (including cron) |
+| Fri | 10 | Mini project: server health script |
+
+## Week 3: Networking + Git
+
+| Day | Class | Topic |
+|-----|-------|-------|
+| Mon | 11 | TCP/IP, ports, firewall |
+| Tue | 12 | DNS, HTTP, TLS, curl |
+| Wed | 13 | Git basics, branching |
+| Thu | 14 | GitHub flow, pull requests |
+| Fri | 15 | Mini project: repo with branch rules |
+
+## Week 4: Docker
+
+| Day | Class | Topic |
+|-----|-------|-------|
+| Mon | 16 | Containers and images |
+| Tue | 17 | Dockerfile, multi-stage builds |
+| Wed | 18 | Volumes and networks |
+| Thu | 19 | Docker Compose, ECR |
+| Fri | 20 | Trivy scan + Project #1: containerize an app |
+
+## Week 5: Kubernetes core
+
+| Day | Class | Topic |
+|-----|-------|-------|
+| Mon | 21 | Architecture, kind cluster |
+| Tue | 22 | Pods and Deployments |
+| Wed | 23 | Services and DNS |
+| Thu | 24 | ConfigMap and Secret |
+| Fri | 25 | Mini project: app on kind |
+
+## Week 6: Kubernetes production + Helm basics
+
+| Day | Class | Topic |
+|-----|-------|-------|
+| Mon | 26 | Ingress and probes |
+| Tue | 27 | Resources and HPA |
+| Wed | 28 | Helm basics |
+| Thu | 29 | RBAC and NetworkPolicy |
+| Fri | 30 | Troubleshooting lab: Pending, CrashLoop, 503 |
+
+## Week 7: AWS
+
+| Day | Class | Topic |
+|-----|-------|-------|
+| Mon | 31 | IAM and least privilege |
+| Tue | 32 | VPC and security groups |
+| Wed | 33 | EC2, Auto Scaling, ALB |
+| Thu | 34 | S3 and RDS |
+| Fri | 35 | Cost, Budgets, FinOps |
+
+## Week 8: Python + automation, cloud migration
+
+| Day | Class | Topic |
+|-----|-------|-------|
+| Mon | 36 | Python basics |
+| Tue | 37 | Python for ops: files, JSON/YAML, errors, venv |
+| Wed | 38 | boto3: S3 |
+| Thu | 39 | boto3: EC2 + automation project |
+| Fri | 40 | Cloud migration |
+
+## Week 9: Terraform
+
+| Day | Class | Topic |
+|-----|-------|-------|
+| Mon | 41 | HCL, providers |
+| Tue | 42 | Variables, outputs |
+| Wed | 43 | State, S3 backend |
+| Thu | 44 | Modules |
+| Fri | 45 | Project #2: VPC + EC2 with Terraform |
+
+## Week 10: EKS + Helm on EKS
+
+| Day | Class | Topic |
+|-----|-------|-------|
+| Mon | 46 | EKS architecture |
+| Tue | 47 | EKS with Terraform |
+| Wed | 48 | Helm on EKS: add-ons |
+| Thu | 49 | Deploy your app with a Helm chart |
+| Fri | 50 | Upgrades and node failure scenarios |
+
+## Week 11: CI/CD
+
+| Day | Class | Topic |
+|-----|-------|-------|
+| Mon | 51 | GitHub Actions CI: build, test, scan, push to ECR |
+| Tue | 52 | OIDC login to AWS, matrix, cache, Jenkins intro |
+| Wed | 53 | Track A: Actions deploys with Helm to EKS |
+| Thu | 54 | Track B: Argo CD with a Helm chart from Git |
+| Fri | 55 | Project #3: Actions CI + Argo CD pipeline |
+
+## Week 12: DevSecOps + Observability
+
+| Day | Class | Topic |
+|-----|-------|-------|
+| Mon | 56 | DevSecOps: secrets, policy-as-code, SBOM |
+| Tue | 57 | Observability concepts, CloudWatch |
+| Wed | 58 | Prometheus, Grafana, AMP/AMG |
+| Thu | 59 | OpenTelemetry and tracing |
+| Fri | 60 | SLO, incident, postmortem |
+
+## Week 13: Capstone + interview prep
+
+| Day | Class | Topic |
+|-----|-------|-------|
+| Mon | 61 | Capstone: design |
+| Tue | 62 | Capstone: build 1 |
+| Wed | 63 | Capstone: build 2 |
+| Thu | 64 | Scenario interviews |
+| Fri | 65 | Resume, portfolio, mock interview |
