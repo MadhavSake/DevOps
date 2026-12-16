@@ -80,11 +80,13 @@ Weekly interview review: [Week 6](weekly-reviews/week-06-interview-review.md)
 
 | Day | Class | Topic |
 |-----|-------|-------|
-| Mon | 31 | IAM and least privilege |
-| Tue | 32 | VPC and security groups |
-| Wed | 33 | EC2, Auto Scaling, ALB |
-| Thu | 34 | S3 and RDS |
-| Fri | 35 | Cost, Budgets, FinOps |
+| Mon | 31 | [IAM and least privilege](08-aws/class-31-iam-and-least-privilege/README.md) |
+| Tue | 32 | [VPC and security groups](08-aws/class-32-vpc-and-security-groups/README.md) |
+| Wed | 33 | [EC2, Auto Scaling, ALB](08-aws/class-33-ec2-asg-alb/README.md) |
+| Thu | 34 | [S3 and RDS](08-aws/class-34-s3-and-rds/README.md) |
+| Fri | 35 | [Cost, Budgets, FinOps](08-aws/class-35-cost-and-finops/README.md) |
+
+Weekly interview review: [Week 7](weekly-reviews/week-07-interview-review.md)
 
 ## Week 8: Python + automation, cloud migration
 

@@ -61,7 +61,7 @@ Set a budget alert before you run any AWS lab (see class 02).
 | 05 | [Git and GitHub](05-git/) | 3 |
 | 06 | [Docker](06-docker/) | 4 |
 | 07 | [Kubernetes](07-kubernetes/) | 5-6 |
-| 08 | AWS | 7 |
+| 08 | [AWS](08-aws/) | 7 |
 | 09 | Python and automation, cloud migration | 8 |
 | 10 | Terraform | 9 |
 | 11 | EKS and Helm | 10 |
