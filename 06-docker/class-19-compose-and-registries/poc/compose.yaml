@@ -1,0 +1,25 @@
+services:
+  web:
+    build: ../../sample-app
+    image: devops-sample:1.0
+    ports:
+      - "8080:8080"
+    environment:
+      REDIS_HOST: redis
+      APP_VERSION: "${APP_VERSION:-1.0}"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  redis-data:

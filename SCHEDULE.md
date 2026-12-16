@@ -44,11 +44,13 @@ Weekly interview review: [Week 3](weekly-reviews/week-03-interview-review.md)
 
 | Day | Class | Topic |
 |-----|-------|-------|
-| Mon | 16 | Containers and images |
-| Tue | 17 | Dockerfile, multi-stage builds |
-| Wed | 18 | Volumes and networks |
-| Thu | 19 | Docker Compose, ECR |
-| Fri | 20 | Trivy scan + Project #1: containerize an app |
+| Mon | 16 | [Containers and images](06-docker/class-16-containers-and-images/README.md) |
+| Tue | 17 | [Dockerfile, multi-stage builds](06-docker/class-17-dockerfile-multistage/README.md) |
+| Wed | 18 | [Volumes and networks](06-docker/class-18-volumes-and-networks/README.md) |
+| Thu | 19 | [Docker Compose, ECR](06-docker/class-19-compose-and-registries/README.md) |
+| Fri | 20 | [Trivy scan + Project #1: containerize an app](06-docker/class-20-week4-project-and-trivy/README.md) |
+
+Weekly interview review: [Week 4](weekly-reviews/week-04-interview-review.md)
 
 ## Week 5: Kubernetes core
 

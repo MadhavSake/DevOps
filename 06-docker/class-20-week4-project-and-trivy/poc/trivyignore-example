@@ -1,0 +1,4 @@
+# Example .trivyignore. Copy to a file named .trivyignore only when you really need an exception.
+# Rule: every line has a reason, an owner, and an expiry date. Review them often.
+#
+# CVE-2099-0001  # no fix available, code path not used by our app. Owner: madhav. Review by 2027-03-01

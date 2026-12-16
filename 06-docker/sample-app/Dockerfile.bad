@@ -1,0 +1,11 @@
+# A naive Dockerfile. It works, but it is a good example of what NOT to do.
+# - full-size base image and an unpinned tag
+# - copies everything first, so any code change reinstalls every dependency
+# - runs as root
+# - uses the Flask development server
+FROM python:latest
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements.txt
+EXPOSE 8080
+CMD ["python", "app.py"]
