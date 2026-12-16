@@ -1,4 +1,5 @@
 import os
+import socket
 
 from flask import Flask, jsonify
 
@@ -20,7 +21,12 @@ def get_hits():
 
 @app.get("/")
 def index():
-    return jsonify(message="Hello from DevOps", version=APP_VERSION, hits=get_hits())
+    return jsonify(
+        message="Hello from DevOps",
+        version=APP_VERSION,
+        hits=get_hits(),
+        host=socket.gethostname(),
+    )
 
 
 @app.get("/health")

@@ -96,7 +96,7 @@ def diagram_registry(d):
 
 def diagram_trivy(d):
     s = d.canvas("Where scanning fits in the pipeline")
-    steps = [("Commit", BLUE), ("Build image", BLUE), ("Trivy scan", ORANGE), ("Push to registry", NAVY), ("Deploy", GREEN)]
+    steps = [("Commit", BLUE), ("Build image", BLUE), ("Trivy scan", ORANGE), ("Push to\nregistry", NAVY), ("Deploy", GREEN)]
     w, gap = 2.0, 0.4
     x = 0.8
     for i, (name, color) in enumerate(steps):

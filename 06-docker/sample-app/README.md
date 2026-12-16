@@ -4,7 +4,7 @@ A tiny Flask web app used by all Docker classes.
 
 | Path | What it does |
 |------|--------------|
-| `GET /` | JSON with a message, the version, and a hit counter (needs Redis) |
+| `GET /` | JSON with a message, the version, a hit counter (needs Redis), and `host` (the container or Pod name) |
 | `GET /health` | `{"status": "ok"}` for health checks |
 
 Environment variables:

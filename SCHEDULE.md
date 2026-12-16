@@ -56,11 +56,13 @@ Weekly interview review: [Week 4](weekly-reviews/week-04-interview-review.md)
 
 | Day | Class | Topic |
 |-----|-------|-------|
-| Mon | 21 | Architecture, kind cluster |
-| Tue | 22 | Pods and Deployments |
-| Wed | 23 | Services and DNS |
-| Thu | 24 | ConfigMap and Secret |
-| Fri | 25 | Mini project: app on kind |
+| Mon | 21 | [Architecture, kind cluster](07-kubernetes/class-21-architecture-and-kind/README.md) |
+| Tue | 22 | [Pods and Deployments](07-kubernetes/class-22-pods-and-deployments/README.md) |
+| Wed | 23 | [Services and DNS](07-kubernetes/class-23-services-and-dns/README.md) |
+| Thu | 24 | [ConfigMap and Secret](07-kubernetes/class-24-configmaps-and-secrets/README.md) |
+| Fri | 25 | [Mini project: app on kind](07-kubernetes/class-25-week5-mini-project/README.md) |
+
+Weekly interview review: [Week 5](weekly-reviews/week-05-interview-review.md)
 
 ## Week 6: Kubernetes production + Helm basics
 
