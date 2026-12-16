@@ -68,11 +68,13 @@ Weekly interview review: [Week 5](weekly-reviews/week-05-interview-review.md)
 
 | Day | Class | Topic |
 |-----|-------|-------|
-| Mon | 26 | Ingress and probes |
-| Tue | 27 | Resources and HPA |
-| Wed | 28 | Helm basics |
-| Thu | 29 | RBAC and NetworkPolicy |
-| Fri | 30 | Troubleshooting lab: Pending, CrashLoop, 503 |
+| Mon | 26 | [Ingress and probes](07-kubernetes/class-26-ingress-and-probes/README.md) |
+| Tue | 27 | [Resources and HPA](07-kubernetes/class-27-resources-and-hpa/README.md) |
+| Wed | 28 | [Helm basics](07-kubernetes/class-28-helm-basics/README.md) |
+| Thu | 29 | [RBAC and NetworkPolicy](07-kubernetes/class-29-rbac-and-networkpolicy/README.md) |
+| Fri | 30 | [Troubleshooting lab: Pending, CrashLoop, 503](07-kubernetes/class-30-troubleshooting-lab/README.md) |
+
+Weekly interview review: [Week 6](weekly-reviews/week-06-interview-review.md)
 
 ## Week 7: AWS
 

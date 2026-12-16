@@ -1,0 +1,5 @@
+replicaCount: 1
+appVersion: "dev"
+ingress:
+  enabled: true
+  host: web.local

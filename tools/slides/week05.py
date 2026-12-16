@@ -20,7 +20,7 @@ def diagram_architecture(d):
     s = d.canvas("Kubernetes architecture")
     d.box(s, 0.7, 1.6, 6.0, 4.6, "", PANEL, shape=RECT, line=BLUE)
     d.label(s, 0.8, 1.65, 5.8, 0.4, "Control plane", 20, BLUE, True, align=LEFT)
-    for i, name in enumerate(["API server", "etcd", "Scheduler", "Controller manager"]):
+    for i, name in enumerate(["API server", "etcd", "Scheduler", "Controllers"]):
         d.box(s, 1.0 + (i % 2) * 2.8, 2.3 + (i // 2) * 1.6, 2.5, 1.2, name, BLUE if i == 0 else NAVY, size=18)
     d.box(s, 7.1, 1.6, 5.5, 4.6, "", PANEL, shape=RECT, line=GREEN)
     d.label(s, 7.2, 1.65, 5.3, 0.4, "Worker nodes", 20, GREEN, True, align=LEFT)
@@ -204,7 +204,7 @@ spec:
           resources:
             requests: { cpu: 50m, memory: 64Mi }
             limits:   { cpu: 200m, memory: 128Mi }
-""", size=16)
+""", size=14)
     d.table("Important fields", ["Field", "Meaning"], [
         ["replicas", "How many Pods"],
         ["selector.matchLabels", "Which Pods the Deployment owns. Must match the template labels"],

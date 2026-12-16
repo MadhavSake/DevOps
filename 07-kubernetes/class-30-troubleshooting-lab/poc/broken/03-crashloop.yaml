@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab-crashloop
+  namespace: lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lab-crashloop
+  template:
+    metadata:
+      labels:
+        app: lab-crashloop
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              if [ -z "$DATABASE_URL" ]; then
+                echo "FATAL: DATABASE_URL is not set" >&2
+                exit 1
+              fi
+              echo "starting with $DATABASE_URL"
+              sleep 3600
+          resources:
+            requests:
+              cpu: 20m
+              memory: 16Mi

@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab-imagepull
+  namespace: lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lab-imagepull
+  template:
+    metadata:
+      labels:
+        app: lab-imagepull
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.27-does-not-exist
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab-config
+  namespace: lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lab-config
+  template:
+    metadata:
+      labels:
+        app: lab-config
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.27
+          envFrom:
+            - configMapRef:
+                name: lab-settings
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi

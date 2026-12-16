@@ -1,0 +1,52 @@
+# 1. Deny all incoming traffic to every Pod in the namespace
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: secure-lab
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress"]
+---
+# 2. Only the web Pods may reach Redis, and only on 6379
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-redis-from-web
+  namespace: secure-lab
+spec:
+  podSelector:
+    matchLabels:
+      app: redis
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: web
+      ports:
+        - protocol: TCP
+          port: 6379
+---
+# 3. The web Pods accept traffic from the ingress controller and from Pods labelled role=tester
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-web-from-ingress-and-testers
+  namespace: secure-lab
+spec:
+  podSelector:
+    matchLabels:
+      app: web
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+        - podSelector:
+            matchLabels:
+              role: tester
+      ports:
+        - protocol: TCP
+          port: 8080

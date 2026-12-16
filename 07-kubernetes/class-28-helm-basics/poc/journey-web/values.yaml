@@ -1,0 +1,45 @@
+# Default values for journey-web. Override them per environment with -f or --set.
+
+replicaCount: 2
+
+image:
+  repository: devops-sample
+  tag: "1.0"
+  pullPolicy: IfNotPresent
+
+# Value shown by the app as "version"
+appVersion: "1.0"
+
+# Optional Redis host. Leave empty to run without the hit counter.
+redisHost: ""
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: nginx
+  host: web.local
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 50
+
+probes:
+  readiness:
+    initialDelaySeconds: 3
+    periodSeconds: 5
+  liveness:
+    initialDelaySeconds: 10
+    periodSeconds: 10
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi

@@ -1,0 +1,10 @@
+Release {{ .Release.Name }} installed in namespace {{ .Release.Namespace }}.
+
+Try it:
+  kubectl port-forward svc/{{ include "journey-web.fullname" . }} 8080:{{ .Values.service.port }} -n {{ .Release.Namespace }}
+  curl http://localhost:8080/
+{{- if .Values.ingress.enabled }}
+
+Through the Ingress (kind with the port mapping from Class 21):
+  curl -H "Host: {{ .Values.ingress.host }}" http://localhost:8081/
+{{- end }}
