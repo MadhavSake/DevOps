@@ -1,0 +1,5 @@
+# Each line is a path pattern followed by one or more owners.
+# Replace YOUR-GITHUB-USERNAME with your GitHub user name.
+*            @YOUR-GITHUB-USERNAME
+*.sh         @YOUR-GITHUB-USERNAME
+/.github/    @YOUR-GITHUB-USERNAME

@@ -301,3 +301,130 @@ def loop_gif(path):
         durations.append(1000)
     durations[-1] = 2500
     return save(frames, path, durations)
+
+
+# -------------------------------------------------------------- handshake
+def handshake_gif(path):
+    """TCP three-way handshake, then data."""
+    cx, sx = 330, 1070
+    msgs = [("SYN", "client: can we talk?", 150, 250, BLUE),
+            ("SYN-ACK", "server: yes, can you hear me?", 290, 390, GREEN),
+            ("ACK", "client: yes. Connection open", 430, 530, BLUE),
+            ("HTTP request", "data now flows both ways", 570, 570, ORANGE)]
+    frames, durations = [], []
+    for step in range(5):
+        img, d = new_frame()
+        node(d, cx, 55, 260, 70, "Client", NAVY, size=32)
+        node(d, sx, 55, 260, 70, "Server :443", NAVY, size=32)
+        d.line((cx, 95, cx, 610), fill=MUTED, width=4)
+        d.line((sx, 95, sx, 610), fill=MUTED, width=4)
+        for i in range(step):
+            label, note, y1, y2, color = msgs[i]
+            x1, x2 = (cx, sx) if i % 2 == 0 else (sx, cx)
+            d.line((x1, y1, x2, y2), fill=color, width=6)
+            d.ellipse((x2 - 9, y2 - 9, x2 + 9, y2 + 9), fill=color)
+            midx, midy = (cx + sx) // 2, (y1 + y2) // 2
+            d.rounded_rectangle((midx - 215, midy - 36, midx + 215, midy + 36), radius=12,
+                                fill=BG, outline=color, width=3)
+            d.text((midx, midy - 13), label, font=font("bold", 28), fill=color, anchor="mm")
+            d.text((midx, midy + 16), note, font=font("regular", 22), fill=DARK, anchor="mm")
+        frames.append(img)
+        durations.append(1500)
+    durations[-1] = 2600
+    return save(frames, path, durations)
+
+
+# -------------------------------------------------------------------- dns
+def _edge(c, other, hw, hh):
+    """Point on the border of a box (center c, half size hw x hh) toward `other`."""
+    dx, dy = other[0] - c[0], other[1] - c[1]
+    if dx == 0 and dy == 0:
+        return c
+    tx = hw / abs(dx) if dx else float("inf")
+    ty = hh / abs(dy) if dy else float("inf")
+    t = min(tx, ty)
+    return (c[0] + dx * t, c[1] + dy * t)
+
+
+def dns_gif(path):
+    """Resolving example.com through a resolver, root, TLD, and authoritative server."""
+    you = (150, 300)
+    res = (560, 300)
+    root, tld, auth = (1130, 110), (1130, 300), (1130, 490)
+    size = {you: (110, 50), res: (130, 50), root: (150, 40), tld: (150, 40), auth: (150, 40)}
+    steps = [
+        ("1. You ask your resolver: what is the IP of example.com?", you, res, "example.com?", BLUE),
+        ("2. The resolver asks a root server. Root answers: ask the .com servers", res, root, ".com?", ORANGE),
+        ("3. The resolver asks the .com servers. They answer: ask example.com's name server", res, tld, "example.com?", ORANGE),
+        ("4. The resolver asks that name server and gets the A record", res, auth, "A record?", ORANGE),
+        ("5. The answer comes back: 93.184.216.34 (cached for the TTL)", auth, res, "93.184.216.34", GREEN),
+        ("6. The resolver returns the IP to you. Your browser connects", res, you, "93.184.216.34", GREEN),
+    ]
+    frames, durations = [], []
+    for text, a, b, label, color in steps:
+        img, d = new_frame()
+        node(d, you[0], you[1], 220, 100, "You\n(browser)", NAVY, size=28)
+        node(d, res[0], res[1], 260, 100, "Resolver", NAVY, size=30)
+        node(d, root[0], root[1], 300, 80, "Root server", GRAY, DARK, 28)
+        node(d, tld[0], tld[1], 300, 80, ".com servers", GRAY, DARK, 28)
+        node(d, auth[0], auth[1], 300, 80, "example.com\nname server", GRAY, DARK, 26)
+        p1 = _edge(a, b, *size[a])
+        p2 = _edge(b, a, *size[b])
+        d.line((p1[0], p1[1], p2[0], p2[1]), fill=color, width=7)
+        d.ellipse((p2[0] - 11, p2[1] - 11, p2[0] + 11, p2[1] + 11), fill=color)
+        mx, my = (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2
+        d.rounded_rectangle((mx - 120, my - 24, mx + 120, my + 24), radius=10, fill=WHITE, outline=color, width=3)
+        d.text((mx, my), label, font=font("bold", 24), fill=color, anchor="mm")
+        d.text((700, 585), text, font=font("bold", 27), fill=DARK, anchor="mm")
+        frames.append(img)
+        durations.append(1800)
+    durations[-1] = 2800
+    return save(frames, path, durations)
+
+
+# -------------------------------------------------------------------- git
+def git_gif(path):
+    """Commits on main, a feature branch, and a merge."""
+    main_y, feat_y = 400, 200
+    mx = [200, 420, 640]
+    fx = [840, 1040]
+    merge_x = 1240
+
+    def commit(d, x, y, name, color):
+        d.ellipse((x - 34, y - 34, x + 34, y + 34), fill=color, outline=WHITE, width=3)
+        d.text((x, y), name, font=font("bold", 28), fill=WHITE, anchor="mm")
+
+    captions = [
+        "main has three commits: A, B, C",
+        "git switch -c feature  and commit D: the branch grows on its own",
+        "another commit E on feature. main is untouched",
+        "git merge feature: Git joins the two lines with a merge commit F",
+    ]
+    frames, durations = [], []
+    for step in range(4):
+        img, d = new_frame()
+        d.text((60, 40), "main", font=font("bold", 30), fill=NAVY)
+        # lines first, so the commit circles sit on top of them
+        d.line((mx[0], main_y, mx[-1], main_y), fill=MUTED, width=6)
+        if step >= 1:
+            d.line((mx[-1], main_y, fx[0], feat_y), fill=ORANGE, width=6)
+        if step >= 2:
+            d.line((fx[0], feat_y, fx[1], feat_y), fill=ORANGE, width=6)
+        if step >= 3:
+            d.line((mx[-1], main_y, merge_x, main_y), fill=MUTED, width=6)
+            d.line((fx[1], feat_y, merge_x, main_y), fill=ORANGE, width=6)
+        for x, n in zip(mx, "ABC"):
+            commit(d, x, main_y, n, BLUE)
+        if step >= 1:
+            d.text((fx[0], feat_y - 70), "feature", font=font("bold", 30), fill=ORANGE, anchor="mm")
+            commit(d, fx[0], feat_y, "D", ORANGE)
+        if step >= 2:
+            commit(d, fx[1], feat_y, "E", ORANGE)
+        if step >= 3:
+            commit(d, merge_x, main_y, "F", GREEN)
+            d.text((merge_x, main_y + 70), "merge commit", font=font("regular", 24), fill=GREEN, anchor="mm")
+        d.text((700, 560), captions[step], font=font("bold", 28), fill=DARK, anchor="mm")
+        frames.append(img)
+        durations.append(2000)
+    durations[-1] = 3000
+    return save(frames, path, durations)

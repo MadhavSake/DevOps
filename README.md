@@ -57,8 +57,8 @@ Set a budget alert before you run any AWS lab (see class 02).
 | 01 | [Foundations](01-foundations/) | 1 |
 | 02 | [Linux](02-linux/) | 1-2 |
 | 03 | [Bash scripting](03-scripting/) | 2 |
-| 04 | Networking | 3 |
-| 05 | Git and GitHub | 3 |
+| 04 | [Networking](04-networking/) | 3 |
+| 05 | [Git and GitHub](05-git/) | 3 |
 | 06 | Docker | 4 |
 | 07 | Kubernetes | 5-6 |
 | 08 | AWS | 7 |

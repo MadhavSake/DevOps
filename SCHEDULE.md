@@ -32,11 +32,13 @@ Weekly interview review: [Week 2](weekly-reviews/week-02-interview-review.md)
 
 | Day | Class | Topic |
 |-----|-------|-------|
-| Mon | 11 | TCP/IP, ports, firewall |
-| Tue | 12 | DNS, HTTP, TLS, curl |
-| Wed | 13 | Git basics, branching |
-| Thu | 14 | GitHub flow, pull requests |
-| Fri | 15 | Mini project: repo with branch rules |
+| Mon | 11 | [TCP/IP, ports, firewall](04-networking/class-11-tcpip-ports-firewall/README.md) |
+| Tue | 12 | [DNS, HTTP, TLS, curl](04-networking/class-12-dns-http-tls-curl/README.md) |
+| Wed | 13 | [Git basics, branching](05-git/class-13-git-basics-branching/README.md) |
+| Thu | 14 | [GitHub flow, pull requests](05-git/class-14-github-flow-pull-requests/README.md) |
+| Fri | 15 | [Mini project: a protected portfolio repo](05-git/class-15-week3-mini-project/README.md) |
+
+Weekly interview review: [Week 3](weekly-reviews/week-03-interview-review.md)
 
 ## Week 4: Docker
 
