@@ -92,11 +92,13 @@ Weekly interview review: [Week 7](weekly-reviews/week-07-interview-review.md)
 
 | Day | Class | Topic |
 |-----|-------|-------|
-| Mon | 36 | Python basics |
-| Tue | 37 | Python for ops: files, JSON/YAML, errors, venv |
-| Wed | 38 | boto3: S3 |
-| Thu | 39 | boto3: EC2 + automation project |
-| Fri | 40 | Cloud migration |
+| Mon | 36 | [Python basics](09-python/class-36-python-basics/README.md) |
+| Tue | 37 | [Python for ops: files, JSON/YAML, errors, venv](09-python/class-37-python-for-ops/README.md) |
+| Wed | 38 | [boto3: S3](09-python/class-38-boto3-s3/README.md) |
+| Thu | 39 | [boto3: EC2 + automation project](09-python/class-39-boto3-ec2-automation/README.md) |
+| Fri | 40 | [Cloud migration](09-python/class-40-cloud-migration/README.md) |
+
+Weekly interview review: [Week 8](weekly-reviews/week-08-interview-review.md)
 
 ## Week 9: Terraform
 

@@ -1,0 +1,4 @@
+name: web
+port: 8080
+replicas: 3
+env: prod
